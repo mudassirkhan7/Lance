@@ -33,6 +33,7 @@ When the app starts, it checks every profile. If a field is missing or wrong, th
 | `humanMade` | true / false | ✅ | `true` | Green **Human-made** tag ("passed stock/AI scan") |
 | `aiToolUse` | `"none"` or `"assistive"` | ✅ | `"none"` | Trust check panel. Fully-AI sellers aren't allowed, so there's no third option. |
 | `portfolio` | list (at least 1) of `{ title, imageUrl, description? }` | ✅ | see below | Profile gallery; the first 3 appear on swipe cards |
+| `riskFlags` | list of `{ signal, detail, detectedOn }` | optional (leave out for normal accounts) | see "Suspicious accounts" below | Any flag shows a red **Account under review** panel, pauses hiring and ranks the account last |
 
 ## Copy-paste template (one profile)
 
@@ -81,3 +82,26 @@ Separate profiles with a comma: `[ {…}, {…}, {…} ]`.
 - Make **8–15 profiles** with plenty of variety in category, price and style so AI search has something to choose between. Lead with photographers and videographers.
 - Write `styleTags` and `bio` with descriptive words ("moody", "cinematic", "playful"). AI search matches on them.
 - Include one profile with an **old `verifiedOn` date** (more than 6 months ago) and one with `"humanMade": false` to show what the trust system does.
+
+## Suspicious accounts (`riskFlags`)
+
+To show the trust system catching a bad account, add `riskFlags` to a profile. `signal` must be one of:
+
+| `signal` | Shown as |
+|---|---|
+| `unusual-login-location` | Unusual login location |
+| `rapid-location-change` | Rapid location changes |
+| `frequent-account-changes` | Frequent account changes |
+| `suspicious-portfolio` | Suspicious portfolio uploads |
+| `spam-messaging` | Unusual messaging patterns |
+| `payment-changes` | Sudden payment changes |
+| `multiple-complaints` | Multiple complaints |
+| `unusual-account-access` | Unusual account access |
+
+```json
+"riskFlags": [
+  { "signal": "unusual-login-location", "detail": "Signed in from Lagos; every login before was from Chicago.", "detectedOn": "2026-12-09" }
+]
+```
+
+See `jordan-blake` and `ava-sterling` in `freelancers.json` for full examples.

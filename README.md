@@ -1,4 +1,4 @@
-# Vouch
+# Lance
 
 The freelance marketplace for verified, human-made work. Built for the Destroy-athon.
 

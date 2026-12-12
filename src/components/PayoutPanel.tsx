@@ -1,6 +1,6 @@
 import { Zap } from "lucide-react";
 
-/** Visual comparison of Vouch's 24-hour payouts vs. the industry-standard 14-day hold. */
+/** Visual comparison of Lance's 24-hour payouts vs. the industry-standard 14-day hold. */
 export function PayoutPanel() {
   return (
     <div className="rounded-2xl border border-line bg-white p-5">
@@ -11,7 +11,7 @@ export function PayoutPanel() {
       <div className="mt-4 space-y-3 text-sm">
         <div>
           <div className="mb-1 flex justify-between">
-            <span className="font-medium">Vouch</span>
+            <span className="font-medium">Lance</span>
             <span className="font-semibold text-human">24 hours</span>
           </div>
           <div className="h-2.5 rounded-full bg-line">

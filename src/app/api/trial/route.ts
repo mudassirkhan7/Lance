@@ -16,7 +16,7 @@ const TrialSchema = z.object({
 
 export type TrialResponse = z.infer<typeof TrialSchema> & { mode: "ai" | "basic" };
 
-const SYSTEM = `You design paid trial tasks for Vouch, a freelance marketplace.
+const SYSTEM = `You design paid trial tasks for Lance, a freelance marketplace.
 A client describes their real project. Write a SMALL trial task for the freelancer that:
 - tests the same skills, style, tone and difficulty as the real project;
 - uses a clearly DIFFERENT subject, brand, product or audience, so the client cannot use the result as their actual deliverable;

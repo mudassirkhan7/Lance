@@ -4,7 +4,7 @@ import { aiEnabled, askForJson } from "@/lib/ai";
 import { freelancers } from "@/lib/freelancers";
 import { basicSearch, SearchResultSchema, type SearchResponse } from "@/lib/search";
 
-const SYSTEM = `You are the search engine for Vouch, a freelance marketplace that champions verified, human-made work.
+const SYSTEM = `You are the search engine for Lance, a freelance marketplace that champions verified, human-made work.
 Read the client's request and the list of freelancers, then:
 1. Extract filters from the request (category, max budget in USD, deadline in days, location, style words).
 2. Return the freelancers that genuinely fit, best first. Leave out poor fits; an empty list is fine.

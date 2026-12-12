@@ -4,16 +4,19 @@ import { notFound } from "next/navigation";
 import { HumanMadeTag, Stars, VerifiedBadge } from "@/components/Badges";
 import { PayoutPanel } from "@/components/PayoutPanel";
 import { SafeImage } from "@/components/SafeImage";
-import { getFreelancer, getVerificationStatus } from "@/lib/freelancers";
+import { RiskAlert } from "@/components/RiskAlert";
+import { getFreelancer, getVerificationStatus, isUnderReview } from "@/lib/freelancers";
 
 export default async function FreelancerPage({ params }: PageProps<"/freelancer/[id]">) {
   const { id } = await params;
   const f = getFreelancer(id);
   if (!f) notFound();
   const status = getVerificationStatus(f);
+  const underReview = isUnderReview(f);
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
+      <RiskAlert freelancer={f} />
       <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
         <div>
           <div className="flex items-start gap-5">
@@ -68,12 +71,20 @@ export default async function FreelancerPage({ params }: PageProps<"/freelancer/
             <div className="text-sm text-muted">Starting at</div>
             <div className="font-display text-4xl">${f.startingPrice}</div>
             <div className="mt-1 text-sm text-muted">Delivered in {f.deliveryDays} day{f.deliveryDays === 1 ? "" : "s"}</div>
-            <Link href={`/trial/${f.id}`} className="mt-5 block rounded-xl bg-accent py-3 text-center font-semibold text-white hover:bg-accent-dark">
-              Request a ${f.trialPrice} trial
-            </Link>
-            <button className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-line py-3 font-semibold hover:bg-ink/5">
-              <MessageCircle className="h-4 w-4" /> Contact
-            </button>
+            {underReview ? (
+              <div className="mt-5 rounded-xl bg-red-50 p-4 text-center text-sm font-medium text-red-700">
+                Hiring is paused while this account is under review.
+              </div>
+            ) : (
+              <>
+                <Link href={`/trial/${f.id}`} className="mt-5 block rounded-xl bg-accent py-3 text-center font-semibold text-white hover:bg-accent-dark">
+                  Request a ${f.trialPrice} trial
+                </Link>
+                <button className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-line py-3 font-semibold hover:bg-ink/5">
+                  <MessageCircle className="h-4 w-4" /> Contact
+                </button>
+              </>
+            )}
             {!f.available && <p className="mt-3 text-center text-sm text-muted">Currently booked. Messages still welcome.</p>}
           </div>
 
@@ -88,6 +99,11 @@ export default async function FreelancerPage({ params }: PageProps<"/freelancer/
                     : "✗ ID not verified yet"}
               </li>
               <li>{f.humanMade ? "✓ Portfolio passed stock & AI-image scan" : "• Portfolio scan pending"}</li>
+              {underReview && (
+                <li className="font-medium text-red-700">
+                  ✗ {f.riskFlags.length} suspicious-activity warning{f.riskFlags.length === 1 ? "" : "s"}, see above
+                </li>
+              )}
               <li>{f.aiToolUse === "none" ? "✓ No AI tools used in deliverables" : "• Uses AI only as an assistive tool (disclosed)"}</li>
             </ul>
           </div>
