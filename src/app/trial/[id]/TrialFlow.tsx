@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { TrialResponse } from "@/app/api/trial/route";
 import { VerifiedBadge } from "@/components/Badges";
+import { SafeImage } from "@/components/SafeImage";
 import type { Freelancer } from "@/lib/freelancers";
 
 type Step = "brief" | "pay" | "generating" | "done";
@@ -37,7 +38,7 @@ export function TrialFlow({ freelancer: f }: { freelancer: Freelancer }) {
   return (
     <div className="mx-auto max-w-4xl px-5 py-10">
       <Link href={`/freelancer/${f.id}`} className="flex items-center gap-3">
-        <img src={f.avatarUrl} alt="" className="h-12 w-12 rounded-xl object-cover" />
+        <SafeImage src={f.avatarUrl} label={f.name} alt="" className="h-12 w-12 rounded-xl object-cover" />
         <div>
           <div className="flex items-center gap-1.5 font-semibold">{f.name} <VerifiedBadge freelancer={f} /></div>
           <div className="text-sm text-muted">{f.headline}</div>

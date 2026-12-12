@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { HumanMadeTag, Stars, VerifiedBadge } from "@/components/Badges";
+import { SafeImage } from "@/components/SafeImage";
 import type { Freelancer } from "@/lib/freelancers";
 
 const SWIPE_DISTANCE = 120; // pixels a card must be dragged to count as a swipe
@@ -70,7 +71,7 @@ export function SwipeDeck({ freelancers }: { freelancers: Freelancer[] }) {
             {contacted.map((f) => (
               <li key={f.id}>
                 <Link href={`/freelancer/${f.id}`} className="flex items-center gap-3 rounded-xl p-1 hover:bg-ink/5">
-                  <img src={f.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
+                  <SafeImage src={f.avatarUrl} label={f.name} alt="" className="h-10 w-10 rounded-full object-cover" />
                   <div className="min-w-0">
                     <div className="truncate text-sm font-semibold">{f.name}</div>
                     <div className="truncate text-xs text-muted">{f.category}</div>
@@ -123,7 +124,7 @@ function Card({ freelancer: f, isTop, onSwipe }: { freelancer: Freelancer; isTop
       initial={isTop ? { scale: 0.96, opacity: 0.7 } : false}
       animate={isTop ? { scale: 1, opacity: 1 } : undefined}
     >
-      <img src={f.coverImageUrl} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      <SafeImage src={f.coverImageUrl} label={f.name} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
       {isTop && (
@@ -154,7 +155,7 @@ function Card({ freelancer: f, isTop, onSwipe }: { freelancer: Freelancer; isTop
         </div>
         <div className="mt-3 flex gap-2 overflow-hidden">
           {f.portfolio.slice(0, 3).map((p) => (
-            <img key={p.imageUrl} src={p.imageUrl} alt={p.title} draggable={false} className="h-14 w-14 rounded-lg object-cover ring-2 ring-white/30" />
+            <SafeImage key={p.imageUrl} src={p.imageUrl} label={p.title} alt={p.title} draggable={false} className="h-14 w-14 rounded-lg object-cover ring-2 ring-white/30" />
           ))}
         </div>
       </div>

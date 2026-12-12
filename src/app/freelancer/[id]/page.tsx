@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HumanMadeTag, Stars, VerifiedBadge } from "@/components/Badges";
 import { PayoutPanel } from "@/components/PayoutPanel";
+import { SafeImage } from "@/components/SafeImage";
 import { getFreelancer, getVerificationStatus } from "@/lib/freelancers";
 
 export default async function FreelancerPage({ params }: PageProps<"/freelancer/[id]">) {
@@ -16,7 +17,7 @@ export default async function FreelancerPage({ params }: PageProps<"/freelancer/
       <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
         <div>
           <div className="flex items-start gap-5">
-            <img src={f.avatarUrl} alt={f.name} className="h-24 w-24 rounded-2xl object-cover" />
+            <SafeImage src={f.avatarUrl} label={f.name} alt={f.name} className="h-24 w-24 rounded-2xl object-cover" />
             <div>
               <h1 className="font-display text-4xl">{f.name}</h1>
               <p className="mt-1 text-lg text-ink/80">{f.headline}</p>
@@ -47,7 +48,7 @@ export default async function FreelancerPage({ params }: PageProps<"/freelancer/
           <div className="mt-5 columns-1 gap-4 sm:columns-2">
             {f.portfolio.map((p) => (
               <figure key={p.title + p.imageUrl} className="mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-white">
-                <img src={p.imageUrl} alt={p.title} className="w-full object-cover" />
+                <SafeImage src={p.imageUrl} label={p.title} alt={p.title} className="w-full object-cover" fallbackClassName="aspect-[4/3]" />
                 <figcaption className="flex items-start justify-between gap-3 p-4">
                   <div>
                     <div className="font-medium">{p.title}</div>
