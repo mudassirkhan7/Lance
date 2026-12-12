@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Vouch design tokens — change these to re-theme the whole app. */
+/* Lance design tokens — change these to re-theme the whole app. */
 @theme inline {
   --color-paper: #faf7f2;
   --color-ink: #17150f;

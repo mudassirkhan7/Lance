@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" aria-label="Vouch home">
+        <Link href="/" aria-label="Lance home">
           <Logo />
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium">

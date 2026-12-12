@@ -40,6 +40,55 @@ export const PortfolioItemSchema = z.object({
   description: z.string().optional(),
 });
 
+/**
+ * The 8 warning signs Lance watches for. Each key below is what you write in
+ * freelancers.json; the label/description is what the profile page shows.
+ */
+export const RISK_SIGNALS = {
+  "unusual-login-location": {
+    label: "Unusual login location",
+    description: "Logged in from a location very different from the usual one.",
+  },
+  "rapid-location-change": {
+    label: "Rapid location changes",
+    description: "Logins from far-apart places within an impossibly short time.",
+  },
+  "frequent-account-changes": {
+    label: "Frequent account changes",
+    description: "Name, photo or identity details changed repeatedly.",
+  },
+  "suspicious-portfolio": {
+    label: "Suspicious portfolio uploads",
+    description: "Work appears copied from another creator or falsely attributed.",
+  },
+  "spam-messaging": {
+    label: "Unusual messaging patterns",
+    description: "Large volumes of identical or spam-like messages sent to clients.",
+  },
+  "payment-changes": {
+    label: "Sudden payment changes",
+    description: "Payment details changed repeatedly or unusual payment arrangements requested.",
+  },
+  "multiple-complaints": {
+    label: "Multiple complaints",
+    description: "Several independent clients reported scams, impersonation or misleading work.",
+  },
+  "unusual-account-access": {
+    label: "Unusual account access",
+    description: "Login behaviour suggests someone other than the verified owner is using the account.",
+  },
+} as const;
+
+export type RiskSignal = keyof typeof RISK_SIGNALS;
+
+const RiskFlagSchema = z.object({
+  signal: z.enum(Object.keys(RISK_SIGNALS) as [RiskSignal, ...RiskSignal[]]),
+  detail: z.string().min(1),
+  detectedOn: dateString,
+});
+
+export type RiskFlag = z.infer<typeof RiskFlagSchema>;
+
 export const FreelancerSchema = z.object({
   id: z
     .string()
@@ -70,6 +119,8 @@ export const FreelancerSchema = z.object({
   humanMade: z.boolean(),
   aiToolUse: z.enum(["none", "assistive"]),
   portfolio: z.array(PortfolioItemSchema).min(1),
+  /** Leave out (or []) for normal accounts. Any flag puts the account "under review". */
+  riskFlags: z.array(RiskFlagSchema).default([]),
 });
 
 export type Freelancer = z.infer<typeof FreelancerSchema>;
@@ -125,9 +176,14 @@ export function getVerificationStatus(f: Freelancer, now = new Date()): Verifica
  * Trust-first default ordering: currently-verified + human-made first,
  * creative categories next, then rating.
  */
+export function isUnderReview(f: Freelancer): boolean {
+  return f.riskFlags.length > 0;
+}
+
 export function trustScore(f: Freelancer): number {
   const v = getVerificationStatus(f);
   let score = 0;
+  if (isUnderReview(f)) score -= 100; // flagged accounts always rank last
   if (v.state === "verified") score += 40;
   if (f.humanMade) score += 25;
   if (f.aiToolUse === "none") score += 5;

@@ -288,5 +288,154 @@
       { "title": "Wellness Book Proposal", "imageUrl": "https://picsum.photos/seed/samuel-adeyemi-work2/1200/900", "description": "Proposal package that secured an agent meeting." },
       { "title": "Op-Ed Ghostwriting Series", "imageUrl": "https://picsum.photos/seed/samuel-adeyemi-work3/1200/900", "description": "Six published op-eds for a healthcare executive." }
     ]
+  },
+  {
+    "id": "jordan-blake",
+    "name": "Jordan Blake",
+    "headline": "Product & e-commerce photographer for small brands",
+    "category": "Photography",
+    "skills": [
+      "Product Photography",
+      "E-commerce Listings",
+      "Studio Lighting",
+      "Photoshop"
+    ],
+    "styleTags": [
+      "Clean",
+      "Bright",
+      "Minimal"
+    ],
+    "location": "Chicago, USA",
+    "languages": [
+      "English"
+    ],
+    "avatarUrl": "",
+    "coverImageUrl": "https://picsum.photos/seed/jordan-blake-cover/800/1000",
+    "bio": "Crisp, consistent product photos for online stores. White-background packshots, lifestyle flat lays and quick turnaround for Shopify and Etsy sellers.",
+    "startingPrice": 120,
+    "trialPrice": 15,
+    "deliveryDays": 3,
+    "rating": 4.8,
+    "reviewCount": 54,
+    "completedJobs": 71,
+    "responseTime": "Within 2 hours",
+    "available": true,
+    "verification": {
+      "idVerified": true,
+      "verifiedOn": "2026-10-08"
+    },
+    "humanMade": true,
+    "aiToolUse": "none",
+    "portfolio": [
+      {
+        "title": "Candle Co. Catalogue",
+        "imageUrl": "https://picsum.photos/seed/jordan-blake-work1/1200/900",
+        "description": "40 packshots for a home-fragrance brand's spring catalogue."
+      },
+      {
+        "title": "Sneaker Drop",
+        "imageUrl": "https://picsum.photos/seed/jordan-blake-work2/1200/900",
+        "description": "Launch imagery for a limited sneaker release."
+      }
+    ],
+    "riskFlags": [
+      {
+        "signal": "unusual-login-location",
+        "detail": "Signed in from Lagos, Nigeria. Every login for the past 14 months came from Chicago.",
+        "detectedOn": "2026-12-09"
+      },
+      {
+        "signal": "rapid-location-change",
+        "detail": "Logins from Chicago and Kyiv, Ukraine 47 minutes apart, about 8,000 km. Impossible travel.",
+        "detectedOn": "2026-12-09"
+      },
+      {
+        "signal": "unusual-account-access",
+        "detail": "Password reset from a new device, then 2-step verification was turned off.",
+        "detectedOn": "2026-12-10"
+      },
+      {
+        "signal": "payment-changes",
+        "detail": "Payout account changed 3 times in 48 hours, and 2 clients were asked to pay by gift card outside Lance.",
+        "detectedOn": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "ava-sterling",
+    "name": "Ava Sterling",
+    "headline": "Premium logos & full brand identities, delivered in 24 hours",
+    "category": "Design",
+    "skills": [
+      "Logo Design",
+      "Brand Identity",
+      "Packaging",
+      "Social Media Kits"
+    ],
+    "styleTags": [
+      "Modern",
+      "Luxury",
+      "Minimal"
+    ],
+    "location": "London, UK",
+    "languages": [
+      "English"
+    ],
+    "avatarUrl": "",
+    "coverImageUrl": "https://picsum.photos/seed/ava-sterling-cover/800/1000",
+    "bio": "Award-winning brand designer. Unlimited revisions, 100% satisfaction guaranteed. Message me for a special discount!",
+    "startingPrice": 25,
+    "trialPrice": 5,
+    "deliveryDays": 1,
+    "rating": 5.0,
+    "reviewCount": 212,
+    "completedJobs": 240,
+    "responseTime": "Within 5 minutes",
+    "available": true,
+    "verification": {
+      "idVerified": true,
+      "verifiedOn": "2026-03-02"
+    },
+    "humanMade": false,
+    "aiToolUse": "assistive",
+    "portfolio": [
+      {
+        "title": "Luxury Watch Rebrand",
+        "imageUrl": "https://picsum.photos/seed/ava-sterling-work1/1200/900",
+        "description": "Full identity for a Swiss watchmaker."
+      },
+      {
+        "title": "Organic Skincare Packaging",
+        "imageUrl": "https://picsum.photos/seed/ava-sterling-work2/1200/900",
+        "description": "Packaging system and logo suite."
+      },
+      {
+        "title": "Tech Startup Identity",
+        "imageUrl": "https://picsum.photos/seed/ava-sterling-work3/1200/900",
+        "description": "Logo, typography and app icon."
+      }
+    ],
+    "riskFlags": [
+      {
+        "signal": "suspicious-portfolio",
+        "detail": "3 of 3 portfolio pieces match work published by other designers, and the original credits were removed.",
+        "detectedOn": "2026-11-28"
+      },
+      {
+        "signal": "frequent-account-changes",
+        "detail": "Display name changed 4 times and profile photo 6 times in 30 days (previously “Studio Nova” and “A. Sterling Design”).",
+        "detectedOn": "2026-12-02"
+      },
+      {
+        "signal": "spam-messaging",
+        "detail": "Sent 186 near-identical “special discount” messages to clients in 24 hours.",
+        "detectedOn": "2026-12-05"
+      },
+      {
+        "signal": "multiple-complaints",
+        "detail": "5 independent clients reported missing deliveries or AI-generated logos passed off as original work.",
+        "detectedOn": "2026-12-08"
+      }
+    ]
   }
 ]

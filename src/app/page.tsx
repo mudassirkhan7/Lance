@@ -32,7 +32,7 @@ export default function Home() {
           <span className="italic text-accent">Not bots.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted">
-          Vouch is the freelance marketplace built on trust: ID-verified talent, human-made work, and payouts in 24 hours.
+          Lance is the freelance marketplace built on trust: ID-verified talent, human-made work, and payouts in 24 hours.
         </p>
         <div className="mx-auto mt-10 max-w-2xl">
           <SearchBar large />
