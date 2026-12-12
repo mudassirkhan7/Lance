@@ -17,7 +17,7 @@ When the app starts, it checks every profile. If a field is missing or wrong, th
 | `styleTags` | list of text | optional (default `[]`) | `["moody", "natural light"]` | AI search ("moody", "minimal"…) |
 | `location` | text | ✅ | `"Austin, TX"` | Profile, search |
 | `languages` | list of text | optional (default `["English"]`) | `["English", "Spanish"]` | Profile |
-| `avatarUrl` | image URL or path | ✅ | `"/images/maya/avatar.jpg"` | Small round photo |
+| `avatarUrl` | image URL or path, or `""` | optional | `"/images/maya/avatar.jpg"` | Small profile photo. Leave it as `""` to show an initials badge instead. |
 | `coverImageUrl` | image URL or path | ✅ | `"/images/maya/cover.jpg"` | Card image and the full swipe card, so use a strong portrait-friendly image |
 | `bio` | text (a short paragraph; `\n` makes a new line) | ✅ | `"I shoot warm, natural-light…"` | Profile, AI search |
 | `startingPrice` | number (USD) | ✅ | `250` | Cards, budget filtering |

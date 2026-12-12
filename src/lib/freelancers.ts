@@ -51,7 +51,8 @@ export const FreelancerSchema = z.object({
   styleTags: z.array(z.string()).default([]),
   location: z.string().min(1),
   languages: z.array(z.string()).default(["English"]),
-  avatarUrl: z.string().min(1),
+  // Leave avatarUrl as "" to show a coloured initials badge instead of a photo.
+  avatarUrl: z.string().default(""),
   coverImageUrl: z.string().min(1),
   bio: z.string().min(1),
   startingPrice: z.number().nonnegative(),
