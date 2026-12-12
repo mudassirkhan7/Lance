@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "",
+    "name": "",
+    "headline": "",
+    "category": "Photography",
+    "skills": [],
+    "styleTags": [],
+    "location": "",
+    "languages": ["English"],
+    "avatarUrl": "",
+    "coverImageUrl": "",
+    "bio": "",
+    "startingPrice": 0,
+    "trialPrice": 15,
+    "deliveryDays": 3,
+    "rating": 5.0,
+    "reviewCount": 0,
+    "completedJobs": 0,
+    "responseTime": "Within 1 hour",
+    "available": true,
+    "verification": { "idVerified": true, "verifiedOn": "2026-12-01" },
+    "humanMade": true,
+    "aiToolUse": "none",
+    "portfolio": [
+      { "title": "", "imageUrl": "", "description": "" }
+    ]
+  }
+]
